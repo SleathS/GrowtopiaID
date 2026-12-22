@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GrowtopiaID GTPS</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#1f7aa1;color:#fff;font:600 17px/1.5 system-ui,sans-serif}
+main{max-width:540px;margin:auto}
+img{max-width:100%;display:block}
+header{position:relative;background:#4cc9e6 url(bg.png) center 65%/cover;padding:14px 16px 190px}
+header::after{content:"";position:absolute;inset:auto 0 0;height:90px;background:linear-gradient(transparent,#1f7aa1)}
+nav{display:flex;justify-content:space-between;align-items:center;font-size:13px}
+nav a{background:#6372f2;border:2px solid #fff;border-radius:30px;color:#fff;padding:7px 20px;text-decoration:none}
+section,footer{padding:16px}
+h2{font-size:21px;margin:18px 0 8px}
+p,ul{margin-bottom:14px}
+ul{padding-left:20px}
+.box{background:#5db6d8;border-radius:14px;padding:16px}
+.ev{margin-bottom:22px;width:100%}
+.btn{display:block;width:100%;background:#6592d4;color:#fff;border:0;border-radius:14px;padding:18px;margin-bottom:14px;font:italic 800 25px system-ui,sans-serif;cursor:pointer;text-align:center;text-decoration:none}
+dialog{margin:auto;width:min(92%,440px);max-height:85vh;border:0;border-radius:16px;padding:20px;background:#fff;color:#14364a}
+dialog::backdrop{background:#000a}
+ol{padding-left:22px;margin-bottom:14px}
+pre{background:#eaf4f9;padding:10px;border-radius:8px;overflow-x:auto;font-size:13px;margin-bottom:12px}
+dialog .btn{font-size:18px;padding:12px;margin-bottom:8px}
+footer{text-align:center;font-weight:400;font-size:14px}
+footer img{width:190px;margin:12px auto}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <nav><span>Windows · Android · iOS · macOS</span><a id="discord" href="#">JOIN US</a></nav>
+ <h1><img src="logo.png" alt="GrowtopiaID"></h1>
+</header>
+
+<section>
+ <div class="box">GrowtopiaID ini 100% bukan Growtopia resmi dan tidak berafiliasi dengan Ubisoft. Ini private server yang didirikan oleh @Reckles.</div>
+ <h2>Welcome to GrowtopiaID GTPS!<br>Your Adventure Begins Here!</h2>
+ <p>GrowtopiaID GTPS adalah private server Growtopia yang menghadirkan pengalaman bermain seru dengan berbagai fitur menarik, komunitas yang aktif, serta dunia yang penuh kreativitas.</p>
+ <p>Bangun dunia impianmu, kumpulkan Gems, berdagang dengan pemain lain, ikuti berbagai event, dan jadilah bagian dari komunitas GrowtopiaID!</p>
+ <h2>Why Choose GrowtopiaID?</h2>
+ <ul>
+  <li>Unique Features: berbagai fitur menarik untuk pengalaman bermain yang berbeda.</li>
+  <li>Active Community: bertemu dan bermain bersama komunitas.</li>
+  <li>Exciting Events: ikuti event dan raih berbagai hadiah.</li>
+  <li>Trading System: nikmati jual beli bersama pemain lain.</li>
+  <li>Regular Updates: pembaruan secara berkala.</li>
+ </ul>
+ <p>Start Your Adventure Today! Masuki dunia GrowtopiaID dan ciptakan petualanganmu sendiri!</p>
+ <p>GrowtopiaID GTPS: Create, Explore, and Have Fun!</p>
+
+ <h2>Event</h2>
+ <img class="ev" src="harvest.jpg" alt="Harvest Festival">
+ <img class="ev" src="halloween.jpg" alt="Halloween">
+ <img class="ev" src="natal.jpg" alt="World Visit">
+
+ <p>Enjoy di GrowtopiaID ya. Berikut cara main atau cara menggunakan host-nya:</p>
+ <button class="btn" data-g="win">Windows</button>
+ <button class="btn" data-g="ios">Surge 5 (iOS)</button>
+ <button class="btn" data-g="mac">macOS</button>
+ <button class="btn" data-g="pt">Copy PowerTunnel</button>
+ <button class="btn" data-g="apk">Download APK</button>
+ <button class="btn" data-g="vh">Download V-Host</button>
+</section>
+
+<footer>Thanks sudah mampir ke official website GrowtopiaID. Created by ©Reckles<img src="logo.png" alt=""></footer>
+</main>
+
+<dialog id="d">
+ <h2 id="t" style="margin-top:0"></h2>
+ <ol id="s"></ol>
+ <pre id="h"></pre>
+ <button class="btn" id="c">Salin host</button>
+ <a class="btn" id="dl" target="_blank" rel="noopener">Download</a>
+ <form method="dialog"><button class="btn">Tutup</button></form>
+</dialog>
+
+<script>
+// ===== GANTI BAGIAN INI =====
+const IP = "0.0.0.0";   // IP server kamu
+const DISCORD = "#";    // link invite Discord
+const APK = "";         // link download APK
+const VHOST = "";       // link download V-Host
+// ============================
+const hosts = ["growtopia1.com","growtopia2.com","www.growtopia1.com","www.growtopia2.com"].map(x => IP + " " + x).join("\n");
+const G = {
+ win:["Cara main di Windows",["Buka Notepad dengan Run as administrator.","Buka file C:\\Windows\\System32\\drivers\\etc\\hosts","Tempel host di bawah pada baris paling akhir, lalu simpan.","Buka game. Hapus baris itu kalau mau kembali ke server resmi."],1],
+ ios:["Cara main di iOS (Surge 5)",["Pasang Surge 5.","Buat profil baru dan masukkan host di bawah pada bagian [Host] dengan format domain = IP.","Aktifkan Surge, lalu buka game."],2],
+ mac:["Cara main di macOS",["Buka Terminal, ketik: sudo nano /etc/hosts","Tempel host di bawah pada baris paling akhir.","Tekan Ctrl+O, Enter, lalu Ctrl+X.","Buka game."],1],
+ pt:["Cara pakai PowerTunnel",["Salin host di bawah.","Buka PowerTunnel dan tempel di pengaturan hosts.","Jalankan PowerTunnel, lalu buka game."],1],
+ apk:["Download APK",["Tekan Download.","Pasang APK, lalu buka game."],0,APK],
+ vh:["Download V-Host",["Download dan pasang V-Host.","Masukkan host di bawah, aktifkan, lalu buka game."],1,VHOST]
+};
+const $ = id => document.getElementById(id);
+$("discord").href = DISCORD;
+let teks = "";
+document.querySelectorAll("[data-g]").forEach(b => b.onclick = () => {
+  const [judul, langkah, mode, link] = G[b.dataset.g];
+  $("t").textContent = judul;
+  $("s").replaceChildren(...langkah.map(x => Object.assign(document.createElement("li"), {textContent:x})));
+  teks = mode === 2 ? hosts.split("\n").map(l => l.split(" ").reverse().join(" = ")).join("\n") : hosts;
+  $("h").textContent = teks;
+  $("h").hidden = $("c").hidden = !mode;
+  $("c").textContent = "Salin host";
+  $("dl").hidden = link === undefined;
+  $("dl").textContent = link ? "Download" : "Link belum tersedia";
+  link ? $("dl").href = link : $("dl").removeAttribute("href");
+  $("d").showModal();
+});
+$("c").onclick = () => navigator.clipboard.writeText(teks)
+  .then(() => $("c").textContent = "Tersalin")
+  .catch(() => $("c").textContent = "Gagal, salin manual");
+</script>
+</body>
+</html>
