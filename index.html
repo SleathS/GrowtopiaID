@@ -60,6 +60,8 @@ footer img{width:190px;margin:12px auto}
 .cloud::after{width:46px;height:46px;right:20px;top:-20px}
 @keyframes drift{to{transform:translateX(calc(100vw + 360px))}}
 @media (prefers-reduced-motion:reduce){.cloud{display:none}}
+.pl{text-decoration:none}
+#opts button[aria-pressed="true"]{background:#4b37c9}
 </style>
 </head>
 <body>
@@ -116,7 +118,7 @@ footer img{width:190px;margin:12px auto}
  <img class="ev" src="natal.jpg" alt="World Visit">
 
  <p>Enjoy di GrowtopiaID ya. Berikut cara main atau cara menggunakan host-nya:</p>
- <button class="pl a" data-g="and"><i>📥</i><span><b>Download APK</b><small>Untuk Android</small></span><em>›</em></button>
+ <a class="pl a" href="https://www.mediafire.com/file/i4uyt75p4bttmyp/GrowtopiaID.apk/file" rel="noopener"><i>📥</i><span><b>Download APK</b><small>Untuk Android</small></span><em>›</em></a>
  <button class="pl i" data-g="ios"><i>📱</i><span><b>iOS</b><small>iPhone &amp; iPad · Surge 5</small></span><em>›</em></button>
  <button class="pl m" data-g="mac"><i>💻</i><span><b>macOS</b><small>MacBook &amp; iMac</small></span><em>›</em></button>
  <button class="pl w" data-g="win"><i>🖥️</i><span><b>Windows</b><small>PC &amp; laptop</small></span><em>›</em></button>
@@ -127,45 +129,72 @@ footer img{width:190px;margin:12px auto}
 
 <dialog id="d">
  <h2 id="t" style="margin-top:0"></h2>
+ <div id="opts"></div>
  <ol id="s"></ol>
  <pre id="h"></pre>
  <button class="btn" id="c">Salin host</button>
- <a class="btn" id="dl" target="_blank" rel="noopener">Download APK</a>
+ <a class="btn" id="dl"></a>
  <form method="dialog"><button class="btn">Tutup</button></form>
 </dialog>
 
 <script>
 // ===== GANTI BAGIAN INI =====
-const IP = "0.0.0.0";   // IP server kamu
+const IP = "149.202.58.185";   // IP server kamu
 const DISCORD = "#";    // link invite Discord
-const APK = "";         // link download APK
 // ============================
-const hosts = ["growtopia1.com","growtopia2.com","www.growtopia1.com","www.growtopia2.com"].map(x => IP + " " + x).join("\n");
+const hosts = ["www.growtopia1.com","www.growtopia2.com"].map(x => IP + " " + x).join("\n");
+const URL_SURGE = "https://gtpshosting.web.id/ios/GrowtopiaID";
+const URL_PROFIL = URL_SURGE + "/profile";
 const G = {
- win:["Cara main di Windows",["Buka Notepad dengan Run as administrator.","Buka file C:\\Windows\\System32\\drivers\\etc\\hosts","Tempel host di bawah pada baris paling akhir, lalu simpan.","Buka game. Hapus baris itu kalau mau kembali ke server resmi."]],
- mac:["Cara main di macOS",["Buka Terminal, ketik: sudo nano /etc/hosts","Tempel host di bawah pada baris paling akhir.","Tekan Ctrl+O, Enter, lalu Ctrl+X.","Buka game."]],
- and:["Cara main di Android",["Download dan pasang APK.","Salin host di bawah.","Buka PowerTunnel dan tempel di pengaturan hosts.","Jalankan PowerTunnel, lalu buka game."]],
- ios:["Cara main di iOS (Surge 5)",["Pasang Surge 5.","Buat profil baru dan masukkan host di bawah pada bagian [Host] dengan format domain = IP.","Aktifkan Surge, lalu buka game."]]
+ win:{judul:"Cara main di Windows",salin:hosts,label:"Salin host",langkah:["Buka Notepad dengan Run as administrator.","Buka file C:\\Windows\\System32\\drivers\\etc\\hosts","Tempel host di bawah pada baris paling akhir, lalu simpan.","Buka game. Hapus baris itu kalau mau kembali ke server resmi."]},
+ mac:{judul:"Cara main di macOS",salin:hosts,label:"Salin host",langkah:["Buka Terminal, ketik: sudo nano /etc/hosts","Tempel host di bawah pada baris paling akhir.","Tekan Ctrl+O, Enter, lalu Ctrl+X.","Buka game."]},
+ profil:{judul:"Profil iOS (tanpa aplikasi)",salin:URL_PROFIL,label:"Salin URL",tombol:["Download Profil",URL_PROFIL],langkah:["Buka halaman ini di Safari (bukan Chrome), tap Download Profil, lalu tap Allow.","Buka Settings, tap Profile Downloaded, lalu Install dan masukkan passcode.","Buka Settings → General → About → Certificate Trust Settings, nyalakan GTPS Hosting CA.","Buka Settings → General → VPN & Device Management → DNS, pastikan GTPS DNS terpilih.","Matikan Surge atau VPN lain, buka Growtopia, lalu klik Play.","Untuk berhenti, hapus profil GTPS Hosting di VPN & Device Management."]},
+ s5:{judul:"Tutorial Surge 5",salin:URL_SURGE,label:"Salin URL",langkah:["Download dan install Surge 5 dari App Store.","Buka Default.conf → tap IMPORT → Download Profile from URL.","Tap Salin URL, tempel ke Surge, tap SETUP, lalu izinkan profil VPN.","Buka Growtopia lalu klik Play."]},
+ s6:{judul:"Tutorial Surge 6",salin:URL_SURGE,label:"Salin URL",tombol:["Buka di Surge","surge:///install-config?url=" + encodeURIComponent(URL_SURGE)],langkah:["Download Surge dari App Store (perlu iOS 17 atau lebih baru).","Tap Buka di Surge lalu izinkan memasang profil. Atau buka Profile → Download Profile from URL dan tempel URL.","Nyalakan Surge dan tap Allow saat diminta menambah konfigurasi VPN.","Buka Growtopia lalu klik Play."]}
 };
+const CATATAN = " Growtopia v5.59+ perlu sertifikat GTPS Hosting yang sudah dipercaya (lihat Profil iOS langkah 1–3).";
 const $ = id => document.getElementById(id);
 $("discord").href = DISCORD;
 let teks = "";
+function isi(k) {
+  const x = G[k];
+  $("t").textContent = x.judul;
+  $("s").replaceChildren(...x.langkah.map(v => Object.assign(document.createElement("li"), {textContent:v})));
+  if (k === "s5" || k === "s6") $("s").firstChild.textContent += CATATAN;
+  teks = x.salin;
+  $("h").textContent = teks;
+  $("h").style.whiteSpace = "pre-wrap";
+  $("h").style.wordBreak = "break-all";
+  $("c").textContent = x.label;
+  $("dl").hidden = !x.tombol;
+  if (x.tombol) [$("dl").textContent, $("dl").href] = x.tombol;
+}
 document.querySelectorAll("[data-g]").forEach(b => b.onclick = () => {
   const g = b.dataset.g;
-  const [judul, langkah] = G[g];
-  $("t").textContent = judul;
-  $("s").replaceChildren(...langkah.map(x => Object.assign(document.createElement("li"), {textContent:x})));
-  teks = g === "ios" ? hosts.split("\n").map(l => l.split(" ").reverse().join(" = ")).join("\n") : hosts;
-  $("h").textContent = teks;
-  $("c").textContent = "Salin host";
-  $("dl").hidden = g !== "and";
-  $("dl").textContent = APK ? "Download APK" : "Link APK belum tersedia";
-  APK ? $("dl").href = APK : $("dl").removeAttribute("href");
+  $("opts").replaceChildren();
+  if (g === "ios") {
+    [["profil","Profil iOS"],["s5","Surge 5"],["s6","Surge 6"]].forEach(([k,nama]) => {
+      const o = Object.assign(document.createElement("button"), {type:"button", className:"btn", textContent:nama});
+      o.dataset.k = k;
+      o.onclick = () => pilih(k);
+      $("opts").append(o);
+    });
+    pilih("profil");
+  } else isi(g);
   $("d").showModal();
 });
-$("c").onclick = () => navigator.clipboard.writeText(teks)
-  .then(() => $("c").textContent = "Tersalin")
-  .catch(() => $("c").textContent = "Gagal, salin manual");
+function pilih(k) {
+  [...$("opts").children].forEach(o => o.setAttribute("aria-pressed", o.dataset.k === k));
+  isi(k);
+}
+$("c").onclick = () => {
+  const awal = $("c").textContent;
+  navigator.clipboard.writeText(teks)
+    .then(() => $("c").textContent = "Tersalin")
+    .catch(() => $("c").textContent = "Gagal, salin manual")
+    .finally(() => setTimeout(() => $("c").textContent = awal === "Tersalin" ? "Salin" : awal, 1500));
+};
+
 // Layar rules dan loading
 document.body.style.overflow = "hidden";
 $("go").onclick = () => {
