@@ -27,9 +27,67 @@ pre{background:#eaf4f9;padding:10px;border-radius:8px;overflow-x:auto;font-size:
 dialog .btn{font-size:18px;padding:12px;margin-bottom:8px}
 footer{text-align:center;font-weight:400;font-size:14px}
 footer img{width:190px;margin:12px auto}
+.pl{display:flex;align-items:center;gap:14px;width:100%;margin-bottom:14px;padding:14px 18px;color:#fff;border:2px solid #fff9;border-radius:18px;box-shadow:0 6px 0 #0004;text-align:left;font-family:system-ui,sans-serif;cursor:pointer;transition:transform .1s,box-shadow .1s}
+.pl:active{transform:translateY(5px);box-shadow:0 1px 0 #0004}
+.pl i{font-style:normal;font-size:26px;background:#fff3;border-radius:12px;width:48px;height:48px;display:grid;place-items:center}
+.pl span{flex:1}
+.pl b{display:block;font-size:21px;text-shadow:0 2px 2px #0005}
+.pl small{font-size:13px}
+.pl em{font-style:normal;font-size:30px}
+.a{background:linear-gradient(135deg,#34c46a,#12804a)}
+.i{background:linear-gradient(135deg,#8b7bff,#4b37c9)}
+.m{background:linear-gradient(135deg,#6b7a90,#2d3748)}
+.w{background:linear-gradient(135deg,#2fa8ff,#0b5ed7)}
+#intro{position:fixed;inset:0;z-index:20;background:#12536f;display:grid;place-items:center;padding:20px;overflow-y:auto;transition:opacity .4s}
+#intro[hidden],#intro [hidden]{display:none}
+#rules{width:100%;max-width:420px;background:#fff;color:#14364a;border-radius:18px;padding:22px}
+#rules h2{margin-top:0;text-align:center}
+#rules .btn{margin:0;font-size:20px;padding:12px}
+#load{width:100%;max-width:320px;text-align:center}
+#load img{margin:0 auto 20px}
+.bar{height:18px;background:#0005;border:2px solid #fff;border-radius:20px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#ffd23f}
+#rain{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:15}
+#rain img{position:absolute;top:-60px;image-rendering:pixelated;opacity:.85;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(calc(100vh + 120px)) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#rain{display:none}}
+#intro{background:#4cc9e6 url(bg.png) center/cover;overflow-x:hidden}
+#rules,#load{position:relative;z-index:1}
+#load{text-shadow:0 2px 4px #000a}
+.cloud{position:fixed;left:-180px;width:130px;height:40px;background:#fff;border-radius:40px;pointer-events:none;animation:drift linear infinite}
+.cloud::before,.cloud::after{content:"";position:absolute;background:inherit;border-radius:50%}
+.cloud::before{width:62px;height:62px;left:20px;top:-30px}
+.cloud::after{width:46px;height:46px;right:20px;top:-20px}
+@keyframes drift{to{transform:translateX(calc(100vw + 360px))}}
+@media (prefers-reduced-motion:reduce){.cloud{display:none}}
 </style>
 </head>
 <body>
+<div id="rain" aria-hidden="true"></div>
+<div id="intro">
+ <div class="cloud" aria-hidden="true" style="top:8%;opacity:0.9;scale:1;animation-duration:26s;animation-delay:-4s"></div>
+ <div class="cloud" aria-hidden="true" style="top:24%;opacity:0.6;scale:0.6;animation-duration:40s;animation-delay:-25s"></div>
+ <div class="cloud" aria-hidden="true" style="top:52%;opacity:0.5;scale:0.8;animation-duration:34s;animation-delay:-12s"></div>
+ <div class="cloud" aria-hidden="true" style="top:74%;opacity:0.85;scale:1.2;animation-duration:22s;animation-delay:-15s"></div>
+ <div class="cloud" aria-hidden="true" style="top:90%;opacity:0.7;scale:0.7;animation-duration:30s;animation-delay:-2s"></div>
+ <div id="rules">
+  <h2>Rules GrowtopiaID</h2>
+  <ol>
+   <li>Hormati semua pemain dan staff.</li>
+   <li>Dilarang cheat, hack, atau memanfaatkan bug.</li>
+   <li>Dilarang scam dan menipu pemain lain.</li>
+   <li>Dilarang spam, berkata kasar, atau SARA.</li>
+   <li>Jangan bagikan password ke siapa pun.</li>
+   <li>Keputusan staff wajib dipatuhi.</li>
+  </ol>
+  <button class="btn" id="go">Continue</button>
+ </div>
+ <div id="load" hidden>
+  <img src="logo.png" alt="GrowtopiaID">
+  <div class="bar"><i id="fill"></i></div>
+  <p id="pct" role="status">Loading... 0%</p>
+ </div>
+</div>
 <main>
 <header>
  <nav><span>Windows · Android · iOS · macOS</span><a id="discord" href="#">JOIN US</a></nav>
@@ -58,12 +116,10 @@ footer img{width:190px;margin:12px auto}
  <img class="ev" src="natal.jpg" alt="World Visit">
 
  <p>Enjoy di GrowtopiaID ya. Berikut cara main atau cara menggunakan host-nya:</p>
- <button class="btn" data-g="win">Windows</button>
- <button class="btn" data-g="ios">Surge 5 (iOS)</button>
- <button class="btn" data-g="mac">macOS</button>
- <button class="btn" data-g="pt">Copy PowerTunnel</button>
- <button class="btn" data-g="apk">Download APK</button>
- <button class="btn" data-g="vh">Download V-Host</button>
+ <button class="pl a" data-g="and"><i>📥</i><span><b>Download APK</b><small>Untuk Android</small></span><em>›</em></button>
+ <button class="pl i" data-g="ios"><i>📱</i><span><b>iOS</b><small>iPhone &amp; iPad · Surge 5</small></span><em>›</em></button>
+ <button class="pl m" data-g="mac"><i>💻</i><span><b>macOS</b><small>MacBook &amp; iMac</small></span><em>›</em></button>
+ <button class="pl w" data-g="win"><i>🖥️</i><span><b>Windows</b><small>PC &amp; laptop</small></span><em>›</em></button>
 </section>
 
 <footer>Thanks sudah mampir ke official website GrowtopiaID. Created by ©Reckles<img src="logo.png" alt=""></footer>
@@ -74,7 +130,7 @@ footer img{width:190px;margin:12px auto}
  <ol id="s"></ol>
  <pre id="h"></pre>
  <button class="btn" id="c">Salin host</button>
- <a class="btn" id="dl" target="_blank" rel="noopener">Download</a>
+ <a class="btn" id="dl" target="_blank" rel="noopener">Download APK</a>
  <form method="dialog"><button class="btn">Tutup</button></form>
 </dialog>
 
@@ -83,36 +139,61 @@ footer img{width:190px;margin:12px auto}
 const IP = "0.0.0.0";   // IP server kamu
 const DISCORD = "#";    // link invite Discord
 const APK = "";         // link download APK
-const VHOST = "";       // link download V-Host
 // ============================
 const hosts = ["growtopia1.com","growtopia2.com","www.growtopia1.com","www.growtopia2.com"].map(x => IP + " " + x).join("\n");
 const G = {
- win:["Cara main di Windows",["Buka Notepad dengan Run as administrator.","Buka file C:\\Windows\\System32\\drivers\\etc\\hosts","Tempel host di bawah pada baris paling akhir, lalu simpan.","Buka game. Hapus baris itu kalau mau kembali ke server resmi."],1],
- ios:["Cara main di iOS (Surge 5)",["Pasang Surge 5.","Buat profil baru dan masukkan host di bawah pada bagian [Host] dengan format domain = IP.","Aktifkan Surge, lalu buka game."],2],
- mac:["Cara main di macOS",["Buka Terminal, ketik: sudo nano /etc/hosts","Tempel host di bawah pada baris paling akhir.","Tekan Ctrl+O, Enter, lalu Ctrl+X.","Buka game."],1],
- pt:["Cara pakai PowerTunnel",["Salin host di bawah.","Buka PowerTunnel dan tempel di pengaturan hosts.","Jalankan PowerTunnel, lalu buka game."],1],
- apk:["Download APK",["Tekan Download.","Pasang APK, lalu buka game."],0,APK],
- vh:["Download V-Host",["Download dan pasang V-Host.","Masukkan host di bawah, aktifkan, lalu buka game."],1,VHOST]
+ win:["Cara main di Windows",["Buka Notepad dengan Run as administrator.","Buka file C:\\Windows\\System32\\drivers\\etc\\hosts","Tempel host di bawah pada baris paling akhir, lalu simpan.","Buka game. Hapus baris itu kalau mau kembali ke server resmi."]],
+ mac:["Cara main di macOS",["Buka Terminal, ketik: sudo nano /etc/hosts","Tempel host di bawah pada baris paling akhir.","Tekan Ctrl+O, Enter, lalu Ctrl+X.","Buka game."]],
+ and:["Cara main di Android",["Download dan pasang APK.","Salin host di bawah.","Buka PowerTunnel dan tempel di pengaturan hosts.","Jalankan PowerTunnel, lalu buka game."]],
+ ios:["Cara main di iOS (Surge 5)",["Pasang Surge 5.","Buat profil baru dan masukkan host di bawah pada bagian [Host] dengan format domain = IP.","Aktifkan Surge, lalu buka game."]]
 };
 const $ = id => document.getElementById(id);
 $("discord").href = DISCORD;
 let teks = "";
 document.querySelectorAll("[data-g]").forEach(b => b.onclick = () => {
-  const [judul, langkah, mode, link] = G[b.dataset.g];
+  const g = b.dataset.g;
+  const [judul, langkah] = G[g];
   $("t").textContent = judul;
   $("s").replaceChildren(...langkah.map(x => Object.assign(document.createElement("li"), {textContent:x})));
-  teks = mode === 2 ? hosts.split("\n").map(l => l.split(" ").reverse().join(" = ")).join("\n") : hosts;
+  teks = g === "ios" ? hosts.split("\n").map(l => l.split(" ").reverse().join(" = ")).join("\n") : hosts;
   $("h").textContent = teks;
-  $("h").hidden = $("c").hidden = !mode;
   $("c").textContent = "Salin host";
-  $("dl").hidden = link === undefined;
-  $("dl").textContent = link ? "Download" : "Link belum tersedia";
-  link ? $("dl").href = link : $("dl").removeAttribute("href");
+  $("dl").hidden = g !== "and";
+  $("dl").textContent = APK ? "Download APK" : "Link APK belum tersedia";
+  APK ? $("dl").href = APK : $("dl").removeAttribute("href");
   $("d").showModal();
 });
 $("c").onclick = () => navigator.clipboard.writeText(teks)
   .then(() => $("c").textContent = "Tersalin")
   .catch(() => $("c").textContent = "Gagal, salin manual");
+// Layar rules dan loading
+document.body.style.overflow = "hidden";
+$("go").onclick = () => {
+  $("rules").hidden = true;
+  $("load").hidden = false;
+  let n = 0;
+  const t = setInterval(() => {
+    n += 2;
+    $("fill").style.width = n + "%";
+    $("pct").textContent = "Loading... " + n + "%";
+    if (n < 100) return;
+    clearInterval(t);
+    $("intro").style.opacity = 0;
+    setTimeout(() => { $("intro").hidden = true; document.body.style.overflow = ""; }, 400);
+  }, 50);
+};
+// Animasi gambar berjatuhan (ubah JUMLAH untuk lebih ramai/sepi)
+const JUMLAH = 14;
+const LOCK = "data:image/png;base64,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";
+for (let i = 0; i < JUMLAH; i++) {
+  const g = new Image(), d = 5 + Math.random() * 6;
+  g.src = LOCK; g.alt = "";
+  g.width = 20 + Math.random() * 22;
+  g.style.left = Math.random() * 95 + "%";
+  g.style.animationDuration = d + "s";
+  g.style.animationDelay = -Math.random() * d + "s";
+  $("rain").append(g);
+}
 </script>
 </body>
 </html>
